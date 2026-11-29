@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Happy Birthday Bachha 💗</title>
+
+    <style>
+        /* ==================== GENERAL PAGE STYLING ==================== */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Trebuchet MS', sans-serif;
+            background: linear-gradient(135deg, #ffe2ee, #fff0d9, #e6ddff);
+            color: #743b60;
+            text-align: center;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 35px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            margin: 12px;
+        }
+
+        h2 {
+            font-size: clamp(1.5rem, 4vw, 2.4rem);
+        }
+
+        p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            max-width: 700px;
+        }
+
+        /* Reusable button style */
+        .btn {
+            border: 0;
+            border-radius: 30px;
+            padding: 14px 24px;
+            background: #ff78ae;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+            box-shadow: 0 6px 15px #d878a955;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background: #f65c9c;
+        }
+
+        /* Reusable content card */
+        .card {
+            background: #ffffffb8;
+            border: 1px solid #fff;
+            border-radius: 25px;
+            padding: 24px;
+            max-width: 780px;
+            width: min(95%, 780px);
+            box-shadow: 0 12px 30px #b66d9630;
+        }
+
+        /* ==================== FLOATING HEARTS ==================== */
+        .heart {
+            position: fixed;
+            bottom: -30px;
+            animation: float 7s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ==================== BIRTHDAY CAKE ==================== */
+        .cake {
+            position: relative;
+            width: 220px;
+            height: 200px;
+            margin: 28px auto 10px;
+        }
+
+        .cake-base {
+            position: absolute;
+            bottom: 15px;
+            left: 25px;
+            width: 170px;
+            height: 85px;
+            background: linear-gradient(90deg, #e96b98, #ffb3ca 45%, #f47da8);
+            border-radius: 12px 12px 25px 25px;
+            box-shadow: inset 0 -12px #d85d89, 0 10px 18px #b35d7440;
+        }
+
+        .cake-base::after {
+            content: "";
+            position: absolute;
+            left: 45px;
+            bottom: 22px;
+            width: 95px;
+            height: 5px;
+            background: #fff6;
+            border-radius: 5px;
+        }
+
+        .cake-top {
+            position: absolute;
+            bottom: 85px;
+            left: 25px;
+            width: 170px;
+            height: 40px;
+            background: radial-gradient(ellipse at 35% 35%, #fff8fb, #ffe0ed 65%, #ffc5db);
+            border-radius: 50%;
+            border: 4px solid #ffb5cf;
+            box-shadow: 0 5px 0 #f4a4c5;
+        }
+
+        .drip {
+            position: absolute;
+            bottom: 64px;
+            left: 45px;
+            width: 130px;
+            height: 25px;
+            background: #ffe4ed;
+            border-radius: 0 0 30px 30px;
+        }
+
+        .drip::after {
+            content: "";
+            position: absolute;
+            width: 22px;
+            height: 32px;
+            background: #ffe4ed;
+            border-radius: 0 0 18px 18px;
+            left: 35px;
+            top: 0;
+        }
+
+        .candle {
+            position: absolute;
+            bottom: 119px;
+            width: 12px;
+            height: 42px;
+            background: repeating-linear-gradient(45deg, #fff 0 6px, #ff7cac 6px 12px);
+            border-radius: 5px;
+        }
+
+        .c1 { left: 65px; }
+        .c2 { left: 95px; }
+        .c3 { left: 125px; }
+        .c4 { left: 155px; }
+
+        .flame {
+            position: absolute;
+            top: -17px;
+            left: 1px;
+            width: 10px;
+            height: 17px;
+            background: orange;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            animation: flicker 0.4s infinite alternate;
+            box-shadow: 0 0 15px orange;
+        }
+
+        .off .flame {
+            display: none;
+        }
+
+        @keyframes flicker {
+            to {
+                transform: rotate(-45deg) scale(0.8);
+                opacity: 0.7;
+            }
+        }
+
+        .cake.cut {
+            filter: drop-shadow(0 10px 12px #b66d9630);
+        }
+
+        .cake.cut::after {
+            content: "";
+            position: absolute;
+            left: 105px;
+            bottom: 18px;
+            width: 75px;
+            height: 65px;
+            background: linear-gradient(135deg, #fff0f7, #ffb4cd);
+            clip-path: polygon(0 0, 100% 35%, 100% 100%, 0 100%);
+            animation: piece 0.8s ease forwards;
+        }
+
+        @keyframes piece {
+            to {
+                transform: translate(65px, -35px) rotate(12deg);
+            }
+        }
+
+        .slice {
+            transition: transform 1s;
+        }
+
+        .cut .slice {
+            transform: translate(65px, -45px) rotate(18deg);
+        }
+
+        /* ==================== PHOTO GALLERY ==================== */
+        .gallery {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .photo {
+            width: 220px;
+            height: 260px;
+            border-radius: 20px;
+            background: white;
+            border: 3px solid #ffc3dc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: transform 0.4s;
+        }
+
+        .photo:hover {
+            transform: scale(1.06) rotate(-2deg);
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .couplePic {
+            width: min(320px, 80vw);
+            height: 250px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 4px solid #ffc3dc;
+            box-shadow: 0 10px 25px #b66d9630;
+        }
+
+        /* ==================== GIFT ICONS ==================== */
+        .gift {
+            font-size: 70px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .gift:hover {
+            transform: scale(1.15) rotate(-5deg);
+        }
+
+        /* ==================== HEART CLICK GAME ==================== */
+        #gamearea {
+            height: 260px;
+            width: min(90vw, 500px);
+            position: relative;
+            background: #fff8;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .gameheart {
+            position: absolute;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* ==================== CONFETTI ==================== */
+        .confetti {
+            position: fixed;
+            top: -20px;
+            width: 9px;
+            height: 14px;
+            animation: fall 4s linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(800deg);
+            }
+        }
+
+        /* ==================== DANCING TEDDY ==================== */
+        .bear {
+            font-size: 90px;
+            animation: dance 0.65s infinite alternate;
+        }
+
+        @keyframes dance {
+            to {
+                transform: rotate(15deg) translateY(-12px);
+            }
+        }
+
+        /* ==================== LOVE LETTER ENVELOPE ==================== */
+        .envelope {
+            position: relative;
+            width: min(520px, 92vw);
+            height: 390px;
+            margin: 35px auto 25px;
+            cursor: pointer;
+            perspective: 900px;
+        }
+
+        .env-back {
+            position: absolute;
+            inset: 35px 0 0;
+            background: #e98bb5;
+            border-radius: 10px;
+        }
+
+        .paper {
+            position: absolute;
+            left: 2%;
+            right: 2%;
+            top: 45px;
+            min-height: 250px;
+            height: auto;
+            background: #fffafc;
+            border-radius: 16px;
+            padding: 26px;
+            overflow: visible;
+            box-shadow: 0 8px 24px #b66d9630;
+            transform: translateY(120px) scale(.96);
+            opacity: 0;
+            transition: transform 1.15s ease, opacity 0.8s;
+            z-index: 1;
+            border: 2px solid #ffd1e3;
+        }
+
+        .letter-text {
+            text-align: left;
+            white-space: pre-line;
+            line-height: 1.9;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: #713653;
+        }
+
+        .env-flap {
+            position: absolute;
+            top: 35px;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background: #f7b5d0;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top;
+            transition: transform 0.8s;
+            z-index: 4;
+        }
+
+        .env-front {
+            position: absolute;
+            inset: 35px 0 0;
+            clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+            background: #ff9fc5;
+            border-radius: 10px;
+            z-index: 3;
+        }
+
+        .env-heart {
+            position: absolute;
+            z-index: 5;
+            top: 105px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #c83d79;
+            font-size: 36px;
+            transition: opacity 0.3s;
+        }
+
+        .envelope.open .env-flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        /* The full letter slides out above the envelope instead of staying inside it. */
+        .envelope.open .paper {
+            transform: translateY(-245px) scale(1);
+            opacity: 1;
+            z-index: 6;
+        }
+
+        .envelope.open .env-heart {
+            opacity: 0;
+        }
+
+        .letter-card {
+            overflow: visible;
+        }
+
+        /* Keep the larger letter comfortable to read on small screens too. */
+        @media (max-width: 480px) {
+            .envelope { height: 370px; }
+            .paper { padding: 18px; left: 2%; right: 2%; }
+            .envelope.open .paper { transform: translateY(-235px) scale(1); }
+            .letter-text { line-height: 1.8; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== BACKGROUND MUSIC ==================== -->
+    <!-- Music starts after the visitor's first click (browser autoplay rules). -->
+    <audio id="loveSong" loop>
+        <source src="https://files.catbox.moe/kzbmcr.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ==================== PAGE 1: INTRO ==================== -->
+    <section id="intro">
+        <div class="card">
+            <div style="font-size: 70px">🎀💗🎀</div>
+            <h1>Happy Birthday, Bachha! 🎂</h1>
+            <p>Aaj ka din sirf tumhara hai! Toh ready ho apne chhote se birthday surprise ke liye? 🥹💕</p>
+            <p>Pehle aankhein band karo aur ek pyari si wish maango...</p>
+            <button class="btn" onclick="go('cakepage')">Chalo surprise dekho 💝</button>
+        </div>
+    </section>
+
+    <!-- ==================== PAGE 2: CAKE ==================== -->
+    <section id="cakepage" class="hidden">
+        <div class="card">
+            <h1>Yeh lo tumhara cake, Bachha! 🎂</h1>
+            <p>Wish maang li? Ab candles blow karo! 🌬️</p>
+
+            <div class="cake" id="cake">
+                <div class="cake-base"></div>
+                <div class="cake-top"></div>
+                <div class="drip"></div>
+                <div class="candle c1"><i class="flame"></i></div>
+                <div class="candle c2"><i class="flame"></i></div>
+                <div class="candle c3"><i class="flame"></i></div>
+                <div class="candle c4"><i class="flame"></i></div>
+            </div>
+
+            <button class="btn" id="blow" onclick="blow()">Candles Blow Karo 🌬️</button>
+            <button class="btn hidden" id="cut" onclick="cutCake()">Cake Cut Karo 🍰</button>
+            <p id="cakeMsg"></p>
+            <button class="btn hidden" id="nextcake" onclick="go('reasons')">Aage chalo 💗</button>
+        </div>
+    </section>
+
+    <!-- ==================== PAGE 3: REASONS ==================== -->
+    <section id="reasons" class="hidden">
+        <div class="card">
+            <h1>Chhoti si baat, Bachha 💌</h1>
+            <p>Yeh kuch reasons hain ki tum itne special kyun ho...</p>
+
+            <div id="reasoncards">
+                <p>💗 Tum bht jyada hi achii ho.</p>
+                <p>🌸 Tumhari baatein sunna mujhe bht psnd hai.</p>
+                <p>🥹 Tum jaisi ho, bilkul waise hi bahut pyari ho.</p>
+                <p>✨ Tumhare har ak chhoti chhoti baatein bhi bht special lagti hain.</p>
+                <p>🎀 Aur sabse important... tum <em>tum</em> ho, aur wahi kaafi hai!</p>
+            </div>
+
+            <button class="btn" onclick="go('photos')">Next surprise 📸</button>
+        </div>
+    </section>
+
+    <!-- ==================== PAGE 4: PHOTO GALLERY ==================== -->
+    <section id="photos" class="hidden">
+        <div class="card">
+            <h1>Meri kuchu puchu 📸</h1>
+            <p>Meri wife kitni cute h, Bachha! Meri wife bht jyada hi sundar ho tum.</p>
+
+            <div class="gallery">
+                <div class="photo"><img src="https://i.postimg.cc/65F3YdNn/Whats-App-Image-2026-11-29-at-4-37-42-PM.jpg".</div>
+            </div>
+
+            <button class="btn" onclick="go('letter')">Ek letter bhi hai 💌</button>
+        </div>
+    </section>
+
+    <!-- ==================== PAGE 5: LOVE LETTER ==================== -->
+    <section id="letter" class="hidden">
+        <div class="card letter-card">
+            <h1>Ek chhota sa letter, Bachha</h1>
+            <p>Is envelope ko click karo... tumhare liye kuch likha hai.</p>
+
+            <div id="envelope" class="envelope" onclick="openLetter()">
+                <div class="env-back"></div>
+                <div class="paper">
+                    <div id="letterText" class="letter-text"></div>
+                </div>
+                <div class="env-flap"></div>
+                <div class="env-front"></div>
+                <div class="env-heart">♥</div>
+            </div>
+
+            <button id="openLetterBtn" class="btn" onclick="openLetter()">Letter kholo</button>
+            <button class="btn hidden" id="letterNext" onclick="go('gifts')">Gifts kholo</button>
+        </div>
+    </section>
+
+    <!-- ==================== PAGE 6: GIFTS ==================== -->
+    <section id="gifts" class="hidden">
+        <div class="card">
+            <h1>Surprise gifts! 🎁</h1>
+            <p>Ek ek karke gifts par click karo, Bachha!</p>
+
+            <div style="display: flex; justify-content: center; gap: 25px; flex-wrap: wrap">
+                <div class="gift" onclick="gift(0)">🎁</div>
+                <div class="gift" onclick="gift(1)">🎀</div>
+                <div class="gift" onclick="gift(2)">💝</div>
+            </div>
+
+            <p id="giftmsg">Gift kholo!</p>
+            <div id="giftPicBox" class="hidden">
+                <img class="couplePic" src="https://i.postimg.cc/ZqXnDpNL/Whats-App-Image-2026-11-29-at-4-38-01-PM.jpg" alt="Couple photo">
+                <p>Humari shadi hogi toh aise hi pic lenge bachha.</p>
+            </div>
+
+            <button class="btn" onclick="go('game')">Chhota sa game khele? 💞</button>
+        </div>
+    </section>
+
+    <!-- ==================== PAGE 7: HEART GAME ==================== -->
+    <section id="game" class="hidden">
+        <div class="card">
+            <h1>Hearts pakdo, Bachha! 💗</h1>
+            <p>10 seconds mein hearts par click karo! Score: <span id="score">0</span></p>
+            <div id="gamearea"></div>
+            <button class="btn" onclick="startGame()">Game Start! 🎮</button>
+            <p id="gamemsg"></p>
+            <button class="btn" onclick="go('bear')">Next 🧸</button>
+        </div>
+    </section>
+
+    <!-- ==================== PAGE 8: TEDDY ==================== -->
+    <section id="bear" class="hidden">
+        <div class="card">
+            <h1>Tumhare liye dancing teddy! 🧸</h1>
+            <div class="bear">🧸</div>
+            <p>Yeh teddy bhi tumhari birthday party mein dance kar raha hai! 💃🎉</p>
+            <button class="btn" onclick="go('final')">Last surprise ✨</button>
+        </div>
+    </section>
+
+    <!-- ==================== PAGE 9: FOREVER QUESTION ==================== -->
+    <section id="final" class="hidden">
+        <div class="card">
+            <h1>Ek last sawaal, Bachha...</h1>
+            <p>Will you be my forever?🥹💗</p>
+
+            <div class="proposalBtns">
+                <button class="btn" onclick="sayYes()">Yes</button>
+                <button class="btn" id="noBtn" onclick="sayNo()">No</button>
+            </div>
+
+            <p id="noMsg"></p>
+        </div>
+    </section>
+
+    <!-- ==================== PAGE 10: THANK YOU ==================== -->
+    <section id="thankyou" class="hidden">
+        <div class="card">
+            <h1>Thank you, mera Bachha!💗</h1>
+            <p>Bas tumhara haath pakad kar zindagi ke har chhote-bade pal ko tumhare saath jeena hai. Tumhari har problem ,har dukh,har khushi me tumhare sath rahunga,kbhi bhi akele nhi chhounga bacha,tumhari khushi ke liye me kch bhi krunga or tumko hamesha khush rakhunga.💗Love you bachha,Love you so so so much🎀</p>
+            <p>Forever matlab har roz tumhe choose karna. Aaj bhi, kal bhi, aur har aane wale din bhi.</p>
+            <p>Bahut saara pyaar.</p>
+            <p>And once happy birthday meri kuchu puchu wife💗</p>
+            <p> Ummmmmmmmmmaaaaaaaaaaaaaahhhhhhhhhhh💕</p>
+            <button class="btn" onclick="confetti()">Celebrate</button>
+        </div>
+    </section>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ==================== MUSIC CONTROL ====================
+        const loveSong = document.getElementById('loveSong');
+
+        // Try to play the song. Browsers usually require a user interaction first.
+        function startLoveSong() {
+            if (loveSong) {
+                loveSong.play().catch(() => {});
+            }
+        }
+
+        // Start music after the first click anywhere on the page.
+        document.addEventListener('click', startLoveSong, { once: true });
+
+        // ==================== LOVE LETTER ====================
+        let letterOpened = false;
+
+        const letterContent = `Happy Birthday, meri pyaari wife! 🎂💗
+
+Tumhara smile,tumhari baatein,tumhara gussa hona,tumhara meko pyar se bachha bulana dekh kar mera din ban jaata hai. 😊✨ Tum paas ho ya door, tum mere dil ke sabse kareeb ho. 🥹❤️
+
+Bas hamesha aise hi khush rehna,aise hi mughe pyar krte rehena hamesha... 🌸💕 aur agar ho sake toh tum mera hamesha sath rehena lifetime tak. 🫶🏻💞
+
+I love you, meri jaan. 💗😘 Hamesha khush dekhna h tumko! 🌷`;
+
+        // Opens the envelope and displays the letter one character at a time.
+        function openLetter() {
+            if (letterOpened) return;
+            letterOpened = true;
+
+            document.getElementById('envelope').classList.add('open');
+            document.getElementById('openLetterBtn').classList.add('hidden');
+
+            const el = document.getElementById('letterText');
+            let i = 0;
+            el.textContent = '';
+
+            const timer = setInterval(() => {
+                el.textContent = letterContent.slice(0, i++);
+
+                if (i > letterContent.length) {
+                    clearInterval(timer);
+                    document.getElementById('letterNext').classList.remove('hidden');
+                }
+            }, 32);
+        }
+
+        // ==================== PAGE NAVIGATION ====================
+        // Hide every page and show the page whose ID is passed to this function.
+        function go(id) {
+            startLoveSong();
+
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            document.getElementById(id).classList.remove('hidden');
+            confetti();
+            window.scrollTo(0, 0);
+        }
+
+        // ==================== CAKE CANDLE ACTION ====================
+        // Extinguishes the candle flames and reveals the cake-cut button.
+        function blow() {
+            document.getElementById('cake').classList.add('off');
+            document.getElementById('blow').classList.add('hidden');
+
+            document.getElementById('cakeMsg').textContent =
+                'Yayyyy! Candles bujh gayi! Ab cake cut karo, Bachha! 🥹💗';
+
+            document.getElementById('cut').classList.remove('hidden');
+        }
+
+        // Shows the cake-cut animation and reveals the next-page button.
+        function cutCake() {
+            document.getElementById('cake').classList.add('cut');
+            document.getElementById('cut').classList.add('hidden');
+
+            document.getElementById('cakeMsg').textContent =
+                'Cake cut ho gaya! Ab virtual cake ka pehla bite tumhara! 🍰';
+
+            document.getElementById('nextcake').classList.remove('hidden');
+        }
+
+        // ==================== GIFT REVEAL ====================
+        const gifts = [
+            'Is gift mein tumhare liye ek ring ka surprise hai. 💍',
+            'Tumhari favourite sweet si chocolates—har bite tumhari smile jaisi. 🍫',
+            'Hamari ek cute si photo memory. 💗'
+        ];
+
+        // Displays a message based on the gift clicked.
+        function gift(i) {
+            document.getElementById('giftmsg').textContent = gifts[i];
+            const box = document.getElementById('giftPicBox');
+
+            if (i === 2) {
+                box.classList.remove('hidden');
+            } else {
+                box.classList.add('hidden');
+
+                document.getElementById('giftmsg').textContent = i === 0
+                    ? 'Ring surprise! 💍 (ring ka visual gift box mein imagine karo)'
+                    : 'Chocolate surprise! 🍫 (sweet treat tumhare liye)';
+            }
+        }
+
+        // ==================== FOREVER QUESTION ====================
+        // The No button shows playful messages when clicked.
+        function sayNo() {
+            const m = document.getElementById('noMsg');
+            let count = Number(m.dataset.count || 0) + 1;
+            m.dataset.count = count;
+
+            const messages = [
+                'Soch lo...',
+                'Soch lo wapas se...',
+                'Fir se soch lo...'
+            ];
+
+            m.textContent = messages[Math.min(count - 1, 2)];
+
+            if (count >= 3) {
+                document.getElementById('noBtn').textContent = 'No?';
+                m.textContent = 'Itne baar soch liya? Ek baar Yes bhi try karo :)';
+            }
+        }
+
+        // A Yes click takes the visitor to the thank-you page.
+        function sayYes() {
+            go('thankyou');
+            confetti();
+        }
+
+        // ==================== HEART CLICK GAME ====================
+        let score = 0;
+        let gameTimer;
+
+        // Starts a 10-second game and periodically creates clickable hearts.
+        function startGame() {
+            clearInterval(gameTimer);
+            score = 0;
+            document.getElementById('score').textContent = score;
+            document.getElementById('gamemsg').textContent = '10 seconds! Go!';
+
+            const area = document.getElementById('gamearea');
+            area.innerHTML = '';
+            const end = Date.now() + 10000;
+
+            function spawn() {
+                if (Date.now() > end) {
+                    clearInterval(gameTimer);
+                    document.getElementById('gamemsg').textContent =
+                        'Game over! Tumne ' + score + ' hearts pakde! Yay, Bachha! 💗';
+                    return;
+                }
+
+                const heart = document.createElement('span');
+                heart.className = 'gameheart';
+                heart.textContent = '💗';
+                heart.style.left = Math.random() * 85 + '%';
+                heart.style.top = Math.random() * 80 + '%';
+
+                heart.onclick = () => {
+                    score++;
+                    document.getElementById('score').textContent = score;
+                    heart.remove();
+                };
+
+                area.appendChild(heart);
+                setTimeout(() => heart.remove(), 850);
+            }
+
+            gameTimer = setInterval(spawn, 500);
+            spawn();
+        }
+
+        // ==================== CONFETTI EFFECT ====================
+        // Creates a short burst of emoji confetti.
+        function confetti() {
+            for (let i = 0; i < 25; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti';
+                piece.textContent = ['💗', '✨', '🎉', '🌸'][Math.floor(Math.random() * 4)];
+                piece.style.left = Math.random() * 100 + 'vw';
+                piece.style.animationDuration = (2 + Math.random() * 3) + 's';
+
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 5000);
+            }
+        }
+
+        // Create a floating heart every 800 milliseconds in the background.
+        setInterval(() => {
+            const heart = document.createElement('span');
+            heart.className = 'heart';
+            heart.textContent = ['💗', '💕', '💖', '🌸'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (15 + Math.random() * 22) + 'px';
+
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 7000);
+        }, 800);
+    </script>
+</body>
+</html>
